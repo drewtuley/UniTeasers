@@ -12,16 +12,18 @@ from itertools import permutations, combinations
 # Note: As this code uses the 20k word list, plurals, proper nouns and abbreviations
 # will have to be removed by hand...
 
-letters = 'stfnecai'
-with open('20k.txt') as words_fd:
+letters = "stfnecai"
+with open("20k.txt") as words_fd:
     found_words = set()
-    word_list = set(filter(lambda word: (len(word) >= 3), [x.strip() for x in words_fd]))
+    word_list = set(
+        filter(lambda word: (len(word) >= 3), [x.strip() for x in words_fd])
+    )
     for word_len in range(2, 9):
         for word1 in combinations(letters, word_len):
             new_word = list(word1)
-            new_word.append('a')
+            new_word.append("a")
             for word2 in permutations(new_word):
-                word = ''.join(word2)
+                word = "".join(word2)
                 if word in word_list:
                     found_words.add(word)
     for word in found_words:

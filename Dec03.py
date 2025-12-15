@@ -10,15 +10,7 @@ from itertools import permutations
 
 # 265855
 
-grid = [
-    'OIAALTF',
-    'REERFNH',
-    'KPGLNAE',
-    'GDANLET',
-    'OAOAHGE',
-    'AORMPEP',
-    'SOTTAER'
-]
+grid = ["OIAALTF", "REERFNH", "KPGLNAE", "GDANLET", "OAOAHGE", "AORMPEP", "SOTTAER"]
 
 knight_move_cache = {}
 
@@ -69,7 +61,9 @@ def traverse_grid(pos, word, max_name_len, animal_list, visited, found_word_visi
     if len(word) >= 4 and word in animal_list:
         print(word)
         # append the 'moves' used to find this animal to the list of overall moves...
-        found_word_visited.extend(list(filter(lambda x: (x not in found_word_visited), [x for x in visited])))
+        found_word_visited.extend(
+            list(filter(lambda x: (x not in found_word_visited), [x for x in visited]))
+        )
         # need to back out here completely
         return True
     elif len(word) > max_name_len:
@@ -79,22 +73,43 @@ def traverse_grid(pos, word, max_name_len, animal_list, visited, found_word_visi
         word += get_letter_at(pos)
         visited.append(pos)
         for move in get_knight_moves(pos):
-            if traverse_grid(move, word, max_name_len, animal_list, copy.copy(visited), found_word_visited):
+            if traverse_grid(
+                move,
+                word,
+                max_name_len,
+                animal_list,
+                copy.copy(visited),
+                found_word_visited,
+            ):
                 return True
 
 
-if __name__ == '__main__':
-    with open('animals.txt') as fd:
-        dictionary = set(filter(lambda word: (' ' not in word), [x.strip().upper() for x in fd]))
+if __name__ == "__main__":
+    with open("animals.txt") as fd:
+        dictionary = set(
+            filter(lambda word: (" " not in word), [x.strip().upper() for x in fd])
+        )
 
         found_word_visited_positions = []
         for start in get_all_start_positions():
             visited_list = copy.copy(found_word_visited_positions)
             if start not in visited_list:
-                traverse_grid(start, '', 8, dictionary, visited_list, found_word_visited_positions)
+                traverse_grid(
+                    start, "", 8, dictionary, visited_list, found_word_visited_positions
+                )
 
-        missing_word = ''.join(list(map(get_letter_at, list(
-            filter(lambda pos: (pos not in found_word_visited_positions),
-                   [pos for pos in get_all_start_positions()])))))
+        missing_word = "".join(
+            list(
+                map(
+                    get_letter_at,
+                    list(
+                        filter(
+                            lambda pos: (pos not in found_word_visited_positions),
+                            [pos for pos in get_all_start_positions()],
+                        )
+                    ),
+                )
+            )
+        )
 
-        print('Missing Animal is: ' + missing_word)
+        print("Missing Animal is: " + missing_word)

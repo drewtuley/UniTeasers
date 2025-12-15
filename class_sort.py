@@ -5,14 +5,14 @@ class Sub(object):
         self.text = text
 
     def __repr__(self):
-        return f'{self.text}'
+        return f"{self.text}"
 
     def __hash__(self):
         return hash(self.text)
 
     def __eq__(self, other):
         return self.text == other.text
-    
+
 
 class Test(object):
     id = None
@@ -23,7 +23,7 @@ class Test(object):
         self.sub = Sub(text)
 
     def __repr__(self):
-        return f'{self.id}:{self.sub}({self.__hash__()})'
+        return f"{self.id}:{self.sub}({self.__hash__()})"
 
     def __eq__(self, other):
         return self.id == other.id and self.sub == other.sub
@@ -35,11 +35,11 @@ class Test(object):
         return hash(self.id) ^ hash(self.sub)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     s = set()
-    s.add(Test(1, 'aa'))
-    s.add(Test(2, 'bb'))
-    s.add(Test(1, 'cc'))
-    s.add(Test(1, 'aa'))
+    s.add(Test(1, "aa"))
+    s.add(Test(2, "bb"))
+    s.add(Test(1, "cc"))
+    s.add(Test(1, "aa"))
 
     print(sorted(s))

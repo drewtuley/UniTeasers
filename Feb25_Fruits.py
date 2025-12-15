@@ -9,12 +9,13 @@
 
 # The new letters spell a fruit.
 
+
 def count_with_carry(data):
     data_len = len(data)
     indexes = [0 for x in range(0, data_len)]
     curr_incr = data_len - 1
     while indexes[0] < len(data[0]):
-        word = ''
+        word = ""
         for x in range(0, data_len):
             word += data[x][indexes[x]]
         yield word
@@ -29,24 +30,19 @@ def count_with_carry(data):
         curr_incr = data_len - 1
 
 
-if __name__ == '__main__':
-    alphabet = list('abcdefghijklmonpqrstuvwxyz')
-    words = [
-        ('?ate', 'd'),
-        ('n?t', 'n'),
-        ('?ime', 'l'),
-        ('p?ach', 'e'),
-        ('?ear', 'p')
-    ]
-    with open('20k.txt') as fd:
+if __name__ == "__main__":
+    alphabet = list("abcdefghijklmonpqrstuvwxyz")
+    words = [("?ate", "d"), ("n?t", "n"), ("?ime", "l"), ("p?ach", "e"), ("?ear", "p")]
+    with open("20k.txt") as fd:
         dictionary = set(
-            filter(lambda wd: (len(wd) >= 3 and len(wd) <= 6), [x.strip() for x in fd]))
+            filter(lambda wd: (len(wd) >= 3 and len(wd) <= 6), [x.strip() for x in fd])
+        )
         new_letter_options = []
         for word in words:
             hit_letters = []
             for letter in alphabet:
                 if letter != word[1]:
-                    test_word = word[0].replace('?', letter)
+                    test_word = word[0].replace("?", letter)
                     if test_word in dictionary:
                         hit_letters.append(letter)
                         print(test_word)

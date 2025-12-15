@@ -11,7 +11,7 @@ class Vertex(object):
         return hash(self.node1.letter) ^ hash(self.node2.letter)
 
     def __repr__(self):
-        return f'{self.node1},{self.node2}'
+        return f"{self.node1},{self.node2}"
 
 
 class Node(object):
@@ -21,7 +21,7 @@ class Node(object):
         self.letter = letter[0]
 
     def __repr__(self):
-        return f'{self.letter}'
+        return f"{self.letter}"
 
     def join_node(self, other):
         self.edges.add(Vertex(self, other))
@@ -44,7 +44,7 @@ def traverse_nodes(current, end, letters, visited_nodes, possibles):
             if node not in my_visited_nodes:
                 traverse_nodes(node, end, my_letters, my_visited_nodes, possibles)
     else:
-        word_stream = ''.join(my_letters)
+        word_stream = "".join(my_letters)
         # print(word_stream)
         if len(word_stream) == 20:
             possibles.append(word_stream)
@@ -66,17 +66,19 @@ def add_edge(edge, nodes):
     # edge2.join_node(edge1)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     nodes = {}
-    with open('Jan262021_edges.txt') as fd:
+    with open("Jan262021_edges.txt") as fd:
         for l in fd:
-            edge = re.search(r'^(?P<v1>[A-Za-z][0-9]*),(?P<v2>[A-Za-z][0-9]*)$', l.strip())
+            edge = re.search(
+                r"^(?P<v1>[A-Za-z][0-9]*),(?P<v2>[A-Za-z][0-9]*)$", l.strip()
+            )
             if edge is not None:
-                v1 = edge.group('v1')
-                v2 = edge.group('v2')
+                v1 = edge.group("v1")
+                v2 = edge.group("v2")
                 # print(f'{v1} {v2}')
                 add_edge((v1, v2), nodes)
 
         likely = list()
-        traverse_nodes(nodes['t'], nodes['y'], [], set(), likely)
+        traverse_nodes(nodes["t"], nodes["y"], [], set(), likely)
         print(likely)
