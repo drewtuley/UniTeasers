@@ -1,0 +1,14 @@
+[tool.poetry]
+name = "uniteasers"
+version = "0.1.0"
+description = "Unilever Tuesday Teasers"
+authors = [ "Your Name you@example.com" ]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.13"
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

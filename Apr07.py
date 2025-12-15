@@ -12,30 +12,35 @@ from itertools import combinations
 
 
 def cyclic_grid(pos):
-    for dx, dy in [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]:
+    for dx, dy in [
+        (1, 0),
+        (1, 1),
+        (0, 1),
+        (-1, 1),
+        (-1, 0),
+        (-1, -1),
+        (0, -1),
+        (1, -1),
+    ]:
         if -1 < (pos[0] + dx) < 7 and -1 < (pos[1] + dy) < 7:
             yield pos[0] + dx, pos[1] + dy
 
 
 def get_word_from_path(matrix, path):
-    return ''.join([matrix[pos[1]][pos[0]] for pos in path])
+    return "".join([matrix[pos[1]][pos[0]] for pos in path])
 
 
-if __name__ == '__main__':
-    grid = [
-        'disisak',
-        'mrcncye',
-        'acyahna',
-        'hyspibl',
-        'ierolls',
-        'cmpurat',
-        'muilaer'
-    ]
-    with open('20k.txt') as fd:
+if __name__ == "__main__":
+    grid = ["disisak", "mrcncye", "acyahna", "hyspibl", "ierolls", "cmpurat", "muilaer"]
+    with open("20k.txt") as fd:
         # create a dictionary from our word list filtering on words that start with 'p' and have a valid 2nd letter
         # (i.e. those letters that are next to the 'p' in the grid)
         dictionary = set(
-            filter(lambda wd: (len(wd) == 7 and wd[0] == 'p' and wd[1] in 'yrsoliha'), [x.strip() for x in fd]))
+            filter(
+                lambda wd: (len(wd) == 7 and wd[0] == "p" and wd[1] in "yrsoliha"),
+                [x.strip() for x in fd],
+            )
+        )
 
         # starting at the 'P' in the center (3,3), generate a list of distinct paths of 7 steps each
         # making sure we don't double back on ourselves or go outside the bounds of the grid
@@ -93,4 +98,4 @@ if __name__ == '__main__':
                 # so find the words they make
                 for cs in candidate_set:
                     word = get_word_from_path(grid, cs)
-                    print('p' + word)
+                    print("p" + word)

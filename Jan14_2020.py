@@ -3,29 +3,54 @@ from itertools import permutations
 # A to Z
 # Complete these 'common words' by using all of the letters A to Z, each exactly once.
 common_words = [
-    '??eue',
-    '???k?am?on',
-    '?p?a?e?',
-    '?erso?',
-    '???igent',
-    '?ouse',
-    '?ur?',
-    '?e?er',
-    '??o',
-    'ma?',
-
-    '?a?'
+    "??eue",
+    "???k?am?on",
+    "?p?a?e?",
+    "?erso?",
+    "???igent",
+    "?ouse",
+    "?ur?",
+    "?e?er",
+    "??o",
+    "ma?",
+    "?a?",
 ]
-letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v',
-           'w', 'x', 'y', 'z']
+letters = [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z",
+]
 
 
 def replace_wildcards(source_word, replacements):
-    return_word = ''
-    replaced_letters = ''
+    return_word = ""
+    replaced_letters = ""
     index = 0
     for letter in source_word:
-        if letter == '?':
+        if letter == "?":
             return_word += replacements[index]
             replaced_letters += replacements[index]
             index += 1
@@ -37,7 +62,7 @@ def replace_wildcards(source_word, replacements):
 def count_wildcards(test_word):
     wildcard_count = 0
     for letter in test_word:
-        if letter == '?':
+        if letter == "?":
             wildcard_count += 1
     return wildcard_count
 
@@ -47,10 +72,14 @@ def remove_letters(letters_to_remove):
         letters.remove(to_remove)
 
 
-if __name__ == '__main__':
-    with open('20k.txt') as fd:
+if __name__ == "__main__":
+    with open("20k.txt") as fd:
         dictionary = set(
-            filter(lambda wd: (len(wd) >= 3 and wd not in ['youse', 'wat', 'wav', 'max']), [x.strip() for x in fd]))
+            filter(
+                lambda wd: (len(wd) >= 3 and wd not in ["youse", "wat", "wav", "max"]),
+                [x.strip() for x in fd],
+            )
+        )
 
         winning_words = {}
         matched = {}
@@ -83,16 +112,20 @@ if __name__ == '__main__':
                 for matched_wildcard in matched:
                     for replacements in matched[matched_wildcard]:
                         if letter in replacements:
-                            possible_replacements.append((replacements, matched_wildcard))
+                            possible_replacements.append(
+                                (replacements, matched_wildcard)
+                            )
                 if len(possible_replacements) == 1:
                     # if so, log the match and then remove that letter from the pool
-                    new_word = replace_wildcards(possible_replacements[0][1], possible_replacements[0][0])
+                    new_word = replace_wildcards(
+                        possible_replacements[0][1], possible_replacements[0][0]
+                    )
                     winning_words[possible_replacements[0][1]] = new_word[0]
                     matched.pop(possible_replacements[0][1])
                     remove_letters(possible_replacements[0][0])
 
         for word in winning_words:
-            print('{0}->{1}'.format(word, winning_words[word]))
+            print("{0}->{1}".format(word, winning_words[word]))
 
         multiple = 1
         for seq in permutations(letters, len(letters)):
@@ -100,10 +133,10 @@ if __name__ == '__main__':
             optional_list = {}
             for matched_wildcard in matched:
                 wildcards = count_wildcards(matched_wildcard)
-                replacements = seq[idx: idx + wildcards]
+                replacements = seq[idx : idx + wildcards]
                 new_word = None
                 for r in matched[matched_wildcard]:
-                    if ''.join(replacements) in r:
+                    if "".join(replacements) in r:
                         new_word = replace_wildcards(matched_wildcard, replacements)
                         optional_list[matched_wildcard] = new_word[0]
                         idx += wildcards
@@ -111,7 +144,7 @@ if __name__ == '__main__':
                 if new_word is None:
                     break
             if len(optional_list) == len(matched):
-                print('Multiple: #{}'.format(multiple))
+                print("Multiple: #{}".format(multiple))
                 for word in optional_list:
-                    print(' {0}->{1}'.format(word, optional_list[word]))
+                    print(" {0}->{1}".format(word, optional_list[word]))
                 multiple += 1

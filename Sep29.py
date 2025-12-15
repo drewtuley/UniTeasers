@@ -14,11 +14,11 @@ class Child(object):
         self.teddy_count = teddy_count
 
     def __str__(self):
-        return f'Name: {self.name} age: {self.age} teddies: {self.teddy_count}'
+        return f"Name: {self.name} age: {self.age} teddies: {self.teddy_count}"
 
 
-if __name__ == '__main__':
-    kids = ['Dale', 'Jesse', 'Morgan', 'Pat']
+if __name__ == "__main__":
+    kids = ["Dale", "Jesse", "Morgan", "Pat"]
     for ages, teddies in permutations(permutations(range(1, 5)), 2):
         aged_children = []
         for idx in range(0, 4):
@@ -30,8 +30,12 @@ if __name__ == '__main__':
         for ac in aged_children:
             kiddies[ac.name] = ac
             # print(kiddies)
-        if kiddies['Dale'].teddy_count > kiddies['Dale'].age and kiddies['Jesse'].age > kiddies['Morgan'].age and \
-                kiddies['Pat'].age == 1 and kiddies['Pat'].teddy_count < kiddies['Jesse'].teddy_count:
+        if (
+            kiddies["Dale"].teddy_count > kiddies["Dale"].age
+            and kiddies["Jesse"].age > kiddies["Morgan"].age
+            and kiddies["Pat"].age == 1
+            and kiddies["Pat"].teddy_count < kiddies["Jesse"].teddy_count
+        ):
             for ac in aged_children:
                 if ac.age == 3 and ac.teddy_count == 2:
                     teddies_same_age = 0
@@ -39,4 +43,6 @@ if __name__ == '__main__':
                         if ac2.age == ac2.teddy_count:
                             teddies_same_age += 1
                     if teddies_same_age == 1:
-                        print(f'{aged_children[0]}\n{aged_children[1]}\n{aged_children[2]}\n{aged_children[3]}')
+                        print(
+                            f"{aged_children[0]}\n{aged_children[1]}\n{aged_children[2]}\n{aged_children[3]}"
+                        )

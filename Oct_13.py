@@ -6,9 +6,22 @@ rooks: List[Tuple[int, int]] = [(7, 0), (4, 3), (5, 5), (2, 6)]
 
 
 def square_contains_rook(square):
-    return len(set(filter(
-        lambda rook: (rook[0] >= square[0] and rook[0] < square[2] and rook[1] >= square[1] and rook[1] < square[3]),
-        [r for r in rooks]))) > 0
+    return (
+        len(
+            set(
+                filter(
+                    lambda rook: (
+                        rook[0] >= square[0]
+                        and rook[0] < square[2]
+                        and rook[1] >= square[1]
+                        and rook[1] < square[3]
+                    ),
+                    [r for r in rooks],
+                )
+            )
+        )
+        > 0
+    )
 
 
 def cell_in_square(col, row, square):
@@ -21,20 +34,20 @@ def cell_is_rook(col, row):
 
 def dump_square(square):
     for start_row in range(0, 8):
-        row = ''
+        row = ""
         for start_col in range(0, 8):
             if cell_in_square(start_col, start_row, square):
-                row += 'X'
+                row += "X"
             elif cell_is_rook(start_col, start_row):
-                row += 'R'
+                row += "R"
             else:
-                row += '.'
+                row += "."
         print(row)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     none_rook_count = 0
-    square_count = {1:set(), 2:set(), 3:set(), 4:set()}
+    square_count = {1: set(), 2: set(), 3: set(), 4: set()}
     for start_row in range(0, 8):
         for start_col in range(0, 8):
             for size in range(1, 9 - max(start_row, start_col)):
